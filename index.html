@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>سامانه صهبا</title>
+  <style>
+    :root { --bg:#f4f7fb; --panel:#fff; --text:#172033; --muted:#687386; --line:#e3e8f0; --blue:#2563eb; --red:#dc2626; --green:#059669; --yellow:#d97706; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:Tahoma,Vazirmatn,sans-serif; }
+    button,input,select,textarea { font:inherit; }
+    button { cursor:pointer; }
+    .app { display:flex; min-height:100vh; }
+    .sidebar { width:260px; padding:24px 16px; background:#111b35; color:#eef3ff; }
+    .brand { border-bottom:1px solid rgba(255,255,255,.12); padding:4px 10px 18px; }
+    .brand h1 { margin:0 0 4px; font-size:30px; }
+    .brand p { margin:4px 0 0; color:#b7c2d8; font-size:12px; }
+    .nav { display:grid; gap:8px; margin-top:20px; }
+    .nav button { border:0; border-radius:12px; padding:12px 14px; background:transparent; color:#c9d3eb; text-align:right; }
+    .nav button.active,.nav button:hover { background:#26385f; color:#fff; }
+    main { flex:1; min-width:0; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:20px 28px; background:#fff; border-bottom:1px solid var(--line); }
+    .topbar h2 { margin:0; }
+    .topbar p { margin:3px 0 0; color:var(--muted); font-size:12px; }
+    .content { max-width:1500px; margin:auto; padding:28px; }
+    .view { display:none; }.view.active { display:block; }
+    .toolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px; }
+    .toolbar h3 { margin:0; }.toolbar small { color:var(--muted); }
+    .stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-bottom:18px; }
+    .stat,.card { background:var(--panel); border:1px solid var(--line); border-radius:18px; box-shadow:0 12px 30px rgba(28,43,75,.07); }
+    .stat { padding:18px; }.stat .label { color:var(--muted); font-size:13px; }.stat strong { display:block; margin-top:5px; font-size:29px; }
+    .grid { display:grid; gap:18px; }.two { grid-template-columns:repeat(2,minmax(0,1fr)); }.three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .card { padding:20px; }
+    .card-title { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px; }
+    .card-title h3 { margin:0; }.card-title p { margin:3px 0 0; color:var(--muted); font-size:12px; }
+    .btn { border:0; border-radius:10px; padding:9px 14px; background:var(--blue); color:#fff; }.btn.secondary { background:#eef3ff; color:#2455b7; }.btn.danger { background:#fee2e2; color:#b91c1c; }.btn.small { padding:6px 9px; font-size:12px; }
+    input,select,textarea { width:100%; border:1px solid #d8dfeb; border-radius:10px; background:#fff; color:var(--text); padding:9px 11px; outline:none; }
+    textarea { min-height:90px; resize:vertical; }.filters { display:flex; gap:10px; }.filters input,.filters select { max-width:260px; }
+    .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }.field { display:grid; gap:5px; font-size:13px; }.field span { color:#4d596d; }.span-2 { grid-column:span 2; }
+    .table-wrap { overflow:auto; }.table { width:100%; border-collapse:collapse; min-width:780px; }.table th,.table td { border-bottom:1px solid var(--line); padding:12px 9px; text-align:right; }.table th { color:var(--muted); font-size:12px; }.table td { font-size:13px; }
+    .badge { display:inline-flex; border-radius:999px; padding:3px 9px; font-size:11px; }.badge.red { background:#fee2e2; color:#b91c1c; }.badge.yellow { background:#fef3c7; color:#92400e; }.badge.green { background:#d1fae5; color:#047857; }.badge.blue { background:#dbeafe; color:#1d4ed8; }.badge.purple { background:#ede9fe; color:#6d28d9; }
+    .actions { display:flex; gap:6px; flex-wrap:wrap; }.empty { border:1px dashed #cdd6e5; border-radius:14px; padding:28px; text-align:center; color:var(--muted); }.meta { color:var(--muted); }
+    .kpi { display:flex; justify-content:space-between; gap:15px; border-bottom:1px solid var(--line); padding:8px 0; }.kpi:last-child { border:0; }
+    .notice { border:1px solid #fed7aa; border-radius:14px; background:#fff7ed; color:#9a3412; padding:14px; font-size:13px; }
+    dialog { width:min(820px,calc(100% - 24px)); border:0; border-radius:20px; padding:0; box-shadow:0 25px 80px rgba(15,23,42,.25); }dialog::backdrop { background:rgba(15,23,42,.48); }.modal { padding:22px; }.modal-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }.modal-head h3 { margin:0; }.close { width:34px; height:34px; border:0; border-radius:50%; background:#f1f4f8; color:#516078; font-size:22px; }.modal-actions { display:flex; gap:8px; margin-top:18px; }
+    .resource { display:grid; gap:9px; border:1px solid var(--line); border-radius:15px; padding:16px; }.resource h4 { margin:0; }.resource p { margin:0; color:var(--muted); font-size:12px; }.resource-top { display:flex; justify-content:space-between; gap:10px; }.progress { height:8px; border-radius:99px; background:#edf1f7; overflow:hidden; }.progress i { display:block; height:100%; background:var(--blue); }
+    @media(max-width:900px) { .sidebar { width:210px; }.stats { grid-template-columns:repeat(2,1fr); }.two,.three { grid-template-columns:1fr; } }
+    @media(max-width:650px) { .app { display:block; }.sidebar { width:100%; }.nav { display:flex; overflow:auto; }.nav button { white-space:nowrap; }.topbar { align-items:flex-start; flex-direction:column; }.content { padding:16px; }.stats { gap:10px; }.form-grid { grid-template-columns:1fr; }.span-2 { grid-column:auto; }.filters { flex-direction:column; }.filters input,.filters select { max-width:none; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><h1>ص</h1><strong>سامانه صهبا</strong><p>پشتیبان هوشمند پیگیری فشارخون</p></div>
+      <nav class="nav">
+        <button class="active" data-view="dashboard">داشبورد</button>
+        <button data-view="patients">پرونده بیماران</button>
+        <button data-view="care">برنامه مراقبتی</button>
+        <button data-view="resources">منابع دارویی</button>
+        <button data-view="reports">گزارش‌ها و پشتیبان</button>
+      </nav>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div><h2 id="pageTitle">داشبورد</h2><p>داده‌ها در این مرورگر ذخیره می‌شوند.</p></div>
+        <span id="todayText" class="meta"></span>
+      </header>
+      <div class="content">
+        <section id="view-dashboard" class="view active">
+          <div class="toolbar"><div><h3>نمای کلی پیگیری</h3><small>وضعیت فعلی پرونده‌ها</small></div><button class="btn" data-action="new-patient">＋ ثبت پرونده</button></div>
+          <div id="dashboardStats" class="stats"></div>
+          <div class="grid two">
+            <div class="card"><div class="card-title"><div><h3>کارتابل اولویت‌دار</h3><p>پرونده‌ها بر اساس وضعیت فشار مرتب شده‌اند.</p></div></div><div id="priorityList"></div></div>
+            <div class="card"><div class="card-title"><div><h3>شاخص‌های پیگیری</h3><p>پایش پایبندی و روندها</p></div></div><div id="trackingIndicators"></div></div>
+          </div>
+          <div class="card" style="margin-top:18px"><h3>راهنمای ایمنی</h3><div class="notice">فشار بسیار بالا یا علائم هشدار مانند درد قفسه سینه، تنگی نفس شدید، ضعف ناگهانی، اختلال تکلم یا دید باید فوراً طبق پروتکل مرکز بررسی شود.</div></div>
+        </section>
+
+        <section id="view-patients" class="view">
+          <div class="toolbar"><div><h3>پرونده بیماران</h3><small>جست‌وجو در نام، کد یا تلفن</small></div><button class="btn" data-action="new-patient">＋ ثبت پرونده</button></div>
+          <div class="card">
+            <div class="filters"><input id="patientSearch" placeholder="جست‌وجو"><select id="priorityFilter"><option value="all">همه وضعیت‌ها</option><option value="urgent">فوری</option><option value="high">فشار بالا</option><option value="normal">عادی</option></select></div>
+            <div id="patientsTable" style="margin-top:16px"></div>
+          </div>
+        </section>
+
+        <section id="view-care" class="view">
+          <div class="grid two">
+            <div class="card"><div class="card-title"><div><h3>برنامه مراقبتی</h3><p>هدف رفتاری و بازبینی بیمار</p></div></div>
+              <form id="goalForm">
+                <div class="form-grid">
+                  <label class="field span-2"><span>بیمار</span><select id="goalPatient" required></select></label>
+                  <label class="field span-2"><span>هدف رفتاری</span><textarea id="goalText" required placeholder="مثلاً ثبت فشارخون در ساعت مشخص"></textarea></label>
+                  <label class="field span-2"><span>مانع احتمالی</span><input id="goalBarrier" placeholder="فراموشی، کمبود وقت یا دسترسی دشوار"></label>
+                </div><button class="btn" style="margin-top:14px">ثبت برنامه</button>
+              </form>
+            </div>
+            <div class="card"><div class="card-title"><div><h3>برنامه‌های ثبت‌شده</h3><p>نیازمند تأیید کادر درمان</p></div></div><div id="goalsList"></div></div>
+          </div>
+        </section>
+
+        <section id="view-resources" class="view">
+          <div class="toolbar"><div><h3>منابع دارویی آفلاین</h3><small>بررسی موجودی مرکز</small></div><button class="btn" data-action="new-resource">＋ افزودن دارو</button></div>
+          <div id="resourcesList" class="grid three"></div>
+        </section>
+
+        <section id="view-reports" class="view">
+          <div class="grid two">
+            <div class="card"><div class="card-title"><div><h3>گزارش مدیریتی</h3><p>خلاصه داده‌های محلی</p></div></div><div id="reportsContent"></div></div>
+            <div class="card"><div class="card-title"><div><h3>پشتیبان‌گیری محلی</h3><p>خروجی و بازیابی داده‌ها</p></div></div><div class="actions"><button class="btn" data-action="export-json">دریافت JSON</button><button class="btn secondary" data-action="export-csv">دریافت CSV</button><label class="btn secondary" for="importFile">بازیابی JSON</label><input id="importFile" type="file" accept=".json" hidden><button class="btn danger" data-action="reset">بازنشانی</button></div></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="patientDialog"><div class="modal"><div class="modal-head"><h3 id="patientDialogTitle">ثبت پرونده</h3><button class="close" data-close="patientDialog">×</button></div>
+    <form id="patientForm">
+      <input id="editPatientId" type="hidden">
+      <div class="form-grid">
+        <label class="field"><span>نام یا شناسه نمایشی</span><input id="patientName" required></label>
+        <label class="field"><span>کد بیمار</span><input id="patientCode" required></label>
+        <label class="field"><span>تلفن، اختیاری</span><input id="patientPhone"></label>
+        <label class="field"><span>مرکز یا منطقه</span><input id="patientCenter"></label>
+        <label class="field"><span>سیستولیک</span><input id="patientSystolic" type="number" required></label>
+        <label class="field"><span>دیاستولیک</span><input id="patientDiastolic" type="number" required></label>
+        <label class="field"><span>پایبندی، درصد</span><input id="patientAdherence" type="number" min="0" max="100" value="70"></label>
+        <label class="field"><span>تاریخ یا یادداشت ویزیت</span><input id="patientVisit" placeholder="۱۴۰۵/۰۶/۱۵"></label>
+        <label class="field span-2"><span>داروهای فعلی</span><textarea id="patientMedications"></textarea></label>
+        <label class="field span-2"><span>علائم هشدار یا یادداشت بالینی</span><textarea id="patientWarning"></textarea></label>
+        <label class="field span-2"><span><input id="patientConsent" type="checkbox" style="width:auto"> رضایت آگاهانه برای پیگیری ثبت شده است.</span></label>
+      </div>
+      <div class="modal-actions"><button class="btn">ذخیره پرونده</button><button type="button" class="btn secondary" data-close="patientDialog">انصراف</button></div>
+    </form>
+  </div></dialog>
+
+  <dialog id="resourceDialog"><div class="modal"><div class="modal-head"><h3>ویرایش منبع دارویی</h3><button class="close" data-close="resourceDialog">×</button></div>
+    <form id="resourceForm"><input id="resourceId" type="hidden"><div class="form-grid"><label class="field span-2"><span>نام دارو</span><input id="resourceName" required></label><label class="field"><span>موجودی</span><input id="resourceStock" type="number" min="0" required></label><label class="field"><span>حداقل موجودی</span><input id="resourceMin" type="number" min="0" required></label></div><div class="modal-actions"><button class="btn">ذخیره</button><button type="button" class="btn secondary" data-close="resourceDialog">انصراف</button></div></form>
+  </div></dialog>
+
+  <script>
+    const STORAGE_KEY = "sehba-dashboard-v3";
+    const DEFAULT_RESOURCES = [
+      {id:"amlodipine",name:"آملودیپین ۵",stock:0,minLevel:30,description:"داروی مسدودکننده کانال کلسیم برای کنترل فشارخون.",warning:"دوز و ادامه مصرف فقط طبق نسخه پزشک."},
+      {id:"losartan",name:"لوزارتان ۵۰",stock:0,minLevel:30,description:"داروی گروه مسدودکننده گیرنده آنژیوتانسین.",warning:"در بارداری و برخی بیماری‌ها نیازمند بررسی پزشکی است."},
+      {id:"hctz",name:"هیدروکلروتیازید ۲۵",stock:0,minLevel:30,description:"داروی ادرارآور تیازیدی.",warning:"تغییر دوز یا قطع خودسرانه انجام نشود."}
+    ];
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {};
+        return {
+          patients: Array.isArray(saved.patients) ? saved.patients : [],
+          resources: Array.isArray(saved.resources) && saved.resources.length ? saved.resources : structuredClone(DEFAULT_RESOURCES),
+          goals: Array.isArray(saved.goals) ? saved.goals : []
+        };
+      } catch {
+        return {patients:[],resources:structuredClone(DEFAULT_RESOURCES),goals:[]};
+      }
+    }
+    function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function id() { return (crypto.randomUUID && crypto.randomUUID()) || Date.now().toString(36) + Math.random().toString(36).slice(2); }
+    function escapeHtml(v) { return String(v ?? "").replace(/[&<>"']/g,c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#039;"}[c])); }
+    function fa(n) { return Number(n || 0).toLocaleString("fa-IR"); }
+    function todayFa() { return new Intl.DateTimeFormat("fa-IR-u-ca-persian",{dateStyle:"long"}).format(new Date()); }
+    function status(p) {
+      const s = Number(p.systolic), d = Number(p.diastolic);
+      if(s >= 180 || d >= 120) return ["فوری","red"];
+      if(s >= 140 || d >= 90) return ["فشار بالا","yellow"];
+      return ["عادی","green"];
+    }
+    function activateView(name) {
+      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active",v.id === "view-" + name));
+      document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active",b.dataset.view === name));
+      const titles = {dashboard:"داشبورد",patients:"پرونده بیماران",care:"برنامه مراقبتی",resources:"منابع دارویی",reports:"گزارش‌ها و پشتیبان"};
+      document.getElementById("pageTitle").textContent = titles[name];
+    }
+    function renderAll() {
+      renderDashboard(); renderPatients(); renderCare(); renderResources(); renderReports(); renderSelects();
+      document.getElementById("todayText").textContent = todayFa();
+    }
+    function renderDashboard() {
+      const urgent = state.patients.filter(p => status(p)[0] === "فوری").length;
+      const high = state.patients.filter(p => status(p)[0] === "فشار بالا").length;
+      document.getElementById("dashboardStats").innerHTML =
+        [["کل پرونده‌ها",state.patients.length],["وضعیت فوری",urgent],["فشار بالا",high],["اهداف مراقبتی",state.goals.length]].map(x => `<div class="stat"><span class="label">${x[0]}</span><strong>${fa(x[1])}</strong></div>`).join("");
+      const order = {فوری:0,"فشار بالا":1,عادی:2};
+      const sorted = [...state.patients].sort((a,b) => order[status(a)[0]] - order[status(b)[0]]);
+      document.getElementById("priorityList").innerHTML = sorted.length ? sorted.slice(0,6).map(p => { const s=status(p); return `<div class="kpi"><span><b>${escapeHtml(p.name)}</b><br><small class="meta">${escapeHtml(p.code)} · ${p.systolic}/${p.diastolic}</small></span><span class="badge ${s[1]}">${s[0]}</span></div>`; }).join("") : `<div class="empty">پرونده‌ای ثبت نشده است.</div>`;
+      document.getElementById("trackingIndicators").innerHTML = `<div class="kpi"><span>پایبندی کمتر از ۶۰٪</span><b>${fa(state.patients.filter(p => Number(p.adherence) < 60).length)} پرونده</b></div><div class="kpi"><span>منابع دارویی</span><b>${fa(state.resources.length)} قلم</b></div><div class="kpi"><span>اهداف رفتاری</span><b>${fa(state.goals.length)} هدف</b></div>`;
+    }
+    function renderPatients() {
+      const q = (document.getElementById("patientSearch")?.value || "").trim().toLowerCase();
+      const f = document.getElementById("priorityFilter")?.value || "all";
+      let list = state.patients.filter(p => [p.name,p.code,p.phone].join(" ").toLowerCase().includes(q));
+      if(f !== "all") { const target = f === "urgent" ? "فوری" : f === "high" ? "فشار بالا" : "عادی"; list = list.filter(p => status(p)[0] === target); }
+      document.getElementById("patientsTable").innerHTML = list.length ? `<div class="table-wrap"><table class="table"><thead><tr><th>بیمار</th><th>مرکز</th><th>فشار</th><th>پایبندی</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>${list.map(p => {const s=status(p);return `<tr><td><b>${escapeHtml(p.name)}</b><br><small class="meta">${escapeHtml(p.code)}</small></td><td>${escapeHtml(p.center||"—")}</td><td>${p.systolic}/${p.diastolic}</td><td>${fa(p.adherence)}٪<div class="progress"><i style="width:${Math.max(0,Math.min(100,p.adherence||0))}%"></i></div></td><td><span class="badge ${s[1]}">${s[0]}</span></td><td><div class="actions"><button class="btn small secondary" data-action="edit" data-id="${p.id}">ویرایش</button><button class="btn small danger" data-action="delete" data-id="${p.id}">حذف</button></div></td></tr>`;}).join("")}</tbody></table></div>` : `<div class="empty">پرونده‌ای پیدا نشد.</div>`;
+    }
+    function renderSelects() { document.getElementById("goalPatient").innerHTML = `<option value="">انتخاب بیمار</option>` + state.patients.map(p => `<option value="${p.id}">${escapeHtml(p.name)} — ${escapeHtml(p.code)}</option>`).join(""); }
+    function renderCare() {
+      document.getElementById("goalsList").innerHTML = state.goals.length ? state.goals.map(g => `<div class="resource" style="margin-bottom:10px"><b>${escapeHtml(g.text)}</b><small class="meta">${escapeHtml(g.patientName)}</small><span class="badge purple">در انتظار تأیید پزشک</span></div>`).join("") : `<div class="empty">برنامه‌ای ثبت نشده است.</div>`;
+    }
+    function renderResources() {
+      document.getElementById("resourcesList").innerHTML = state.resources.map(r => {const low=r.stock<r.minLevel;return `<div class="resource"><div class="resource-top"><h4>${escapeHtml(r.name)}</h4><button class="btn small secondary" data-action="edit-resource" data-id="${r.id}">ویرایش</button></div><p>${escapeHtml(r.description||"")}</p><p><b>هشدار:</b> ${escapeHtml(r.warning||"")}</p><div class="kpi"><span>موجودی فعلی</span><b>${fa(r.stock)} عدد</b></div><div class="kpi"><span>حداقل موجودی</span><b>${fa(r.minLevel)} عدد</b></div><span class="badge ${low?"yellow":"green"}">${low?"نیازمند تأمین":"موجودی مناسب"}</span></div>`;}).join("");
+    }
+    function renderReports() {
+      document.getElementById("reportsContent").innerHTML = `<div class="kpi"><span>تعداد پرونده‌ها</span><b>${fa(state.patients.length)}</b></div><div class="kpi"><span>پایبندی پایین</span><b>${fa(state.patients.filter(p=>Number(p.adherence)<60).length)}</b></div><div class="kpi"><span>منابع دارویی</span><b>${fa(state.resources.length)}</b></div>${state.patients.length<5?`<div class="notice" style="margin-top:14px">گزارش‌های گروهی فقط برای پنج یا بیشتر پرونده قابل نمایش هستند.</div>`:""}`;
+    }
+    function openPatient(p) {
+      document.getElementById("patientDialogTitle").textContent = p?"ویرایش پرونده":"ثبت پرونده";
+      document.getElementById("patientForm").reset();
+      document.getElementById("editPatientId").value=p?.id||"";
+      const fields={patientName:"name",patientCode:"code",patientPhone:"phone",patientCenter:"center",patientSystolic:"systolic",patientDiastolic:"diastolic",patientAdherence:"adherence",patientVisit:"visit",patientMedications:"medications",patientWarning:"warning"};
+      Object.entries(fields).forEach(([e,k]) => document.getElementById(e).value=p?.[k]??(e==="patientAdherence"?70:""));
+      document.getElementById("patientConsent").checked=Boolean(p?.consent);
+      document.getElementById("patientDialog").showModal();
+    }
+    function download(name,text,type) { const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href); }
+
+    document.addEventListener("click",e=>{
+      const nav=e.target.closest("[data-view]"); if(nav) activateView(nav.dataset.view);
+      const close=e.target.closest("[data-close]"); if(close) document.getElementById(close.dataset.close).close();
+      const action=e.target.closest("[data-action]"); if(!action)return;
+      const p=state.patients.find(x=>x.id===action.dataset.id);
+      if(action.dataset.action==="new-patient") openPatient();
+      if(action.dataset.action==="edit") openPatient(p);
+      if(action.dataset.action==="delete"&&p&&confirm("این پرونده حذف شود؟")) {state.patients=state.patients.filter(x=>x.id!==p.id);save();renderAll();}
+      if(action.dataset.action==="new-resource"){document.getElementById("resourceForm").reset();document.getElementById("resourceId").value="";document.getElementById("resourceDialog").showModal();}
+      if(action.dataset.action==="edit-resource"){const r=state.resources.find(x=>x.id===action.dataset.id);if(r){document.getElementById("resourceForm").reset();document.getElementById("resourceId").value=r.id;document.getElementById("resourceName").value=r.name;document.getElementById("resourceStock").value=r.stock;document.getElementById("resourceMin").value=r.minLevel;document.getElementById("resourceDialog").showModal();}}
+      if(action.dataset.action==="export-json") download("sehba-backup.json",JSON.stringify(state,null,2),"application/json");
+      if(action.dataset.action==="export-csv"){const rows=["نام,کد,تلفن,سیستولیک,دیاستولیک,پایبندی",...state.patients.map(p=>[p.name,p.code,p.phone||"",p.systolic,p.diastolic,p.adherence||0].map(v=>`"${String(v).replaceAll('"','""')}"`).join(","))];download("sehba-patients.csv","\ufeff"+rows.join("\n"),"text/csv");}
+      if(action.dataset.action==="reset"&&confirm("همه داده‌های محلی بازنشانی شود؟")){state={patients:[],resources:structuredClone(DEFAULT_RESOURCES),goals:[]};save();renderAll();}
+    });
+    document.getElementById("patientSearch").addEventListener("input",renderPatients);
+    document.getElementById("priorityFilter").addEventListener("change",renderPatients);
+    document.getElementById("patientForm").addEventListener("submit",e=>{
+      e.preventDefault();const v=id=>document.getElementById(id).value.trim();const old=v("editPatientId");
+      const p={id:old||id(),name:v("patientName"),code:v("patientCode"),phone:v("patientPhone"),center:v("patientCenter"),systolic:Number(v("patientSystolic")),diastolic:Number(v("patientDiastolic")),adherence:Number(v("patientAdherence"))||0,visit:v("patientVisit"),medications:v("patientMedications"),warning:v("patientWarning"),consent:document.getElementById("patientConsent").checked};
+      state.patients=old?state.patients.map(x=>x.id===old?p:x):[...state.patients,p];save();e.target.closest("dialog").close();renderAll();activateView("patients");
+    });
+    document.getElementById("resourceForm").addEventListener("submit",e=>{
+      e.preventDefault();const rid=document.getElementById("resourceId").value;const r={id:rid||id(),name:document.getElementById("resourceName").value.trim(),stock:Number(document.getElementById("resourceStock").value)||0,minLevel:Number(document.getElementById("resourceMin").value)||0,description:"منبع دارویی ثبت‌شده در سامانه.",warning:"مصرف و تغییر دوز فقط طبق نظر پزشک."};
+      state.resources=rid?state.resources.map(x=>x.id===rid?{...x,...r}:x):[...state.resources,r];save();e.target.closest("dialog").close();renderAll();
+    });
+    document.getElementById("goalForm").addEventListener("submit",e=>{
+      e.preventDefault();const pid=document.getElementById("goalPatient").value;const p=state.patients.find(x=>x.id===pid);if(!p){alert("ابتدا بیمار را انتخاب کنید.");return;}state.goals.push({id:id(),patientId:pid,patientName:p.name,text:document.getElementById("goalText").value.trim(),barrier:document.getElementById("goalBarrier").value.trim()});save();e.target.reset();renderAll();
+    });
+    document.getElementById("importFile").addEventListener("change",e=>{
+      const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const imported=JSON.parse(reader.result);if(!Array.isArray(imported.patients)||!Array.isArray(imported.resources))throw new Error("invalid");state={patients:imported.patients,resources:imported.resources,goals:Array.isArray(imported.goals)?imported.goals:[]};save();renderAll();alert("بازیابی با موفقیت انجام شد.");}catch{alert("فایل پشتیبان معتبر نیست.");}};reader.readAsText(file);
+    });
+    renderAll();
+  </script>
+</body>
+</html>
